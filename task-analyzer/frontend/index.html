@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Smart Task Analyzer</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header>
+        <h1>Smart Task Analyzer</h1>
+        <p>Decide what to work on first using a configurable prioritisation engine.</p>
+    </header>
+
+    <main class="layout">
+        <section class="panel left">
+            <h2>Input Tasks</h2>
+
+            <form id="taskForm">
+                <div class="field">
+                    <label for="title">Title</label>
+                    <input id="title" name="title" type="text" required />
+                </div>
+
+                <div class="field">
+                    <label for="due_date">Due Date</label>
+                    <input id="due_date" name="due_date" type="date" />
+                </div>
+
+                <div class="field">
+                    <label for="estimated_hours">Estimated Hours</label>
+                    <input id="estimated_hours" name="estimated_hours" type="number" min="1" value="1" />
+                </div>
+
+                <div class="field">
+                    <label for="importance">Importance (1-10)</label>
+                    <input id="importance" name="importance" type="number" min="1" max="10" value="5" />
+                </div>
+
+                <div class="field">
+                    <label for="dependencies">Dependencies (IDs, comma separated)</label>
+                    <input id="dependencies" name="dependencies" type="text" placeholder="e.g. 1,3,5" />
+                </div>
+
+                <button type="submit">Add Task</button>
+            </form>
+
+            <div class="field">
+                <label for="bulkInput">Bulk JSON Input (array of tasks)</label>
+                <textarea id="bulkInput" rows="8" placeholder='[{"title": "Fix login bug", ...}]'></textarea>
+                <button id="loadBulk">Load Bulk JSON</button>
+            </div>
+
+            <div class="field">
+                <label for="strategy">Sorting Strategy</label>
+                <select id="strategy">
+                    <option value="smart_balance">Smart Balance (default)</option>
+                    <option value="fastest_wins">Fastest Wins</option>
+                    <option value="high_impact">High Impact</option>
+                    <option value="deadline_driven">Deadline Driven</option>
+                </select>
+            </div>
+
+            <div class="field actions">
+                <button id="analyzeBtn">Analyze Tasks</button>
+                <button id="clearTasks" class="secondary">Clear Tasks</button>
+            </div>
+
+            <div id="localTasks"></div>
+        </section>
+
+        <section class="panel right">
+            <h2>Results</h2>
+            <div id="status"></div>
+            <div id="results"></div>
+
+            <h3>Today's Suggestions (from DB)</h3>
+            <p class="hint">Optional: once you have tasks in the Django database (via admin), click below to see the top 3 suggestions for today.</p>
+            <button id="suggestBtn">Get Suggestions</button>
+            <div id="suggestions"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
